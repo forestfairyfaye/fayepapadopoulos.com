@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design for Arivela hosts, by Faye Papadopoulos Saldana</title>
+<meta name="claude:search" content="Draft landing page for a graphic design service offered to hosts on Arivela: custom social media content for retreats, trainings and events, made for the host's own channels. It shows three sets of example posts and has a form where a host pastes their Arivela profile link and says what they are looking for. Bone paper and forest green with a left rail, in English and German.">
+<meta name="description" content="Custom posts, carousels, stories and posters for your retreat, training or event. Send the link to your Arivela profile and get a concrete offer.">
+<meta name="theme-color" content="#14361F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* the portfolio's forest system, with softer edges */
+  --forest:#14361F;
+  --forest-2:#1C4A2C;
+  --green:#256B41;
+  --green-br:#7FC79B;
+  --green-gh:#C9DCCF;
+  --bg:#F6F5EF;
+  --card:#FFFFFF;
+  --well:#EEEDE4;
+  --ink:#1B1F1B;
+  --dim:#5C5F58;
+  --line:#E2E3DA;
+  --bad:#A32222;
+  --r:12px;
+  --fd:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif;
+  --fm:"JetBrains Mono",ui-monospace,monospace;
+  --fs:"Fraunces",Georgia,serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fd);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+::selection{background:var(--forest);color:#EAF0EA}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.m{font-family:var(--fm);font-size:12px;letter-spacing:.01em;text-transform:uppercase;color:var(--dim)}
+
+/* shell: rail + column */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;align-self:start;border-right:1px solid var(--line);padding:clamp(32px,6.5vh,70px) 24px 26px;display:flex;flex-direction:column;gap:18px}
+.rail::before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:var(--forest)}
+.rail .name{font-weight:700;font-size:20px;letter-spacing:-.025em;line-height:1.06;text-decoration:none}
+.rail .name::after{content:"";display:block;width:26px;height:3px;border-radius:2px;background:var(--forest);margin-top:10px}
+.rail nav{display:flex;flex-direction:column;margin-top:auto}
+.rail nav a{font-family:var(--fm);font-size:12px;text-transform:uppercase;color:var(--dim);padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:color .2s,padding-left .2s}
+.rail nav a:hover{color:var(--ink);padding-left:5px}
+.lang{display:flex;gap:6px}
+.lang button{font:500 12px var(--fm);text-transform:uppercase;background:none;border:1px solid var(--line);border-radius:99px;color:var(--dim);padding:5px 12px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:#EAF0EA}
+.col{padding:0 clamp(18px,3.4vw,56px);min-width:0;max-width:1080px}
+
+/* hero */
+.hero{padding:clamp(34px,7vh,78px) 0 clamp(28px,5vh,56px)}
+.eyebrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:22px}
+.chip{display:inline-flex;align-items:center;border:1px solid var(--green);color:var(--green);border-radius:99px;padding:4px 12px 5px;font-family:var(--fm);font-size:12px;text-transform:uppercase}
+.hero h1{font-weight:700;font-size:clamp(34px,4.5vw,60px);line-height:1.04;letter-spacing:-.033em;max-width:17ch;text-wrap:balance}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero .sub{margin-top:22px;font-size:clamp(17px,1.5vw,19.5px);max-width:54ch;color:#2E322E}
+.quick{display:flex;margin-top:28px;max-width:560px;background:var(--card);border:1px solid var(--forest);border-radius:var(--r);overflow:hidden}
+.quick input{flex:1;min-width:0;border:0;background:none;font:400 14px var(--fm);color:var(--ink);padding:15px 16px}
+.quick input:focus{outline:none}
+.quick:focus-within{box-shadow:0 0 0 3px rgba(37,107,65,.25)}
+.btn{font:500 13px var(--fm);text-transform:uppercase;letter-spacing:.02em;background:var(--forest);color:#EAF0EA;border:0;padding:15px 20px;cursor:pointer;white-space:nowrap;border-radius:var(--r);text-decoration:none;display:inline-block}
+.btn:hover{background:var(--forest-2)}
+.quick .btn{border-radius:0}
+.fine{margin-top:12px;font-size:14.5px;color:var(--dim)}
+
+/* section heads */
+.sec{padding:clamp(40px,7vh,76px) 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
+.sec-h h2{font-weight:700;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.028em;line-height:1.1}
+.sec-h h2::before{content:"⌜";color:var(--green);margin-right:8px;font-family:var(--fm);font-weight:400}
+.lede{max-width:62ch;color:#2E322E;margin-bottom:26px}
+
+/* the work card */
+.work{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(20,54,31,.07)}
+.work-h{background:var(--forest);color:#EAF0EA;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.work-h b{font-size:21px;letter-spacing:-.02em;display:block;line-height:1.15}
+.work-h .m{color:var(--green-gh)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:500 12px var(--fm);text-transform:uppercase;background:none;color:var(--green-gh);border:1px solid rgba(201,220,207,.4);border-radius:99px;padding:6px 13px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:#EAF0EA;color:var(--forest);border-color:#EAF0EA}
+.stage{background:var(--well);padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.62fr);gap:clamp(14px,2.2vw,28px);align-items:start}
+.slot{min-width:0}
+.slot>.m{display:block;margin-top:10px}
+
+/* example posts. Each set carries its own three colours, taken from its photos. */
+.set-event{--a:#150d22;--b:#e4e5eb;--c:#d6d8e2}
+.set-retreat{--a:#3D2A22;--b:#F4EDE2;--c:#C8693F}
+.set-training{--a:#27323D;--b:#EEEAE2;--c:#D9A26B}
+.p,.sl{container-type:inline-size;position:relative;overflow:hidden;font-family:var(--fs)}
+.p{border-radius:8px;box-shadow:0 8px 22px rgba(27,31,27,.13)}
+.ph{background-size:cover;background-position:var(--pos,50% 50%);background-color:var(--a)}
+.p>.ph,.p>.shade{position:absolute;inset:0}
+.in{position:absolute;inset:0;display:flex;flex-direction:column}
+.kick{font:500 max(8px,3.2cqw)/1.3 var(--fd);letter-spacing:.14em;text-transform:uppercase}
+.p-post{aspect-ratio:4/5;color:var(--b)}
+.p-post>.shade{background:linear-gradient(to top,color-mix(in srgb,var(--a) 94%,transparent) 0%,color-mix(in srgb,var(--a) 70%,transparent) 34%,transparent 66%),linear-gradient(to bottom,color-mix(in srgb,var(--a) 55%,transparent),transparent 26%)}
+.p-post>.in{padding:8cqw}
+.p-post>.in::before{content:"";position:absolute;inset:3.5cqw;border:1px solid color-mix(in srgb,var(--b) 50%,transparent);border-radius:4px;pointer-events:none}
+.p-post .ttl{font-size:12cqw;line-height:1;font-weight:400;letter-spacing:-.02em;margin:auto 0 .45em;text-wrap:balance}
+.p-post .kick+.ttl{margin-top:auto}
+.p-post .ttl i{color:var(--c)}
+.p-post .meta{font:400 max(8.5px,3.7cqw)/1.5 var(--fd);border-top:1px solid color-mix(in srgb,var(--b) 40%,transparent);padding-top:4cqw}
+.p-post.split{background:var(--a)}
+.p-post.split>.ph{inset:0 0 50% 0}
+.p-post.split>.shade{display:none}
+.p-post.split .kick{margin-top:auto;color:var(--c)}
+.p-post.split .kick+.ttl{margin-top:.3em;font-size:9.6cqw}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:8px;box-shadow:0 8px 22px rgba(27,31,27,.13)}
+.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;aspect-ratio:4/5;background:var(--b);color:var(--a)}
+.sl.dark{background:var(--a);color:var(--b)}
+.sl>.in{padding:7cqw 7cqw 8cqw}
+.sl .arch{flex:1;min-height:0;border-radius:50cqw 50cqw 5px 5px}
+.sl.cover .arch{margin:0 0 0 26cqw}
+.sl .big{position:absolute;left:6cqw;top:22cqw;font:italic 400 40cqw/.8 var(--fs);color:var(--c);text-shadow:0 0 1px var(--b)}
+.sl .ln{font-size:7.4cqw;line-height:1.12;margin-top:6cqw;letter-spacing:-.01em;text-wrap:balance}
+.sl .kick{margin-top:6cqw;color:var(--c)}
+.sl:not(.dark) .kick{color:color-mix(in srgb,var(--c) 70%,var(--a))}
+.sl .body{font-size:7.2cqw;line-height:1.14;margin-top:.35em;letter-spacing:-.01em;text-wrap:balance}
+.sl>.in{padding-bottom:11cqw}
+.dots{position:absolute;left:0;right:0;bottom:4.4cqw;display:flex;justify-content:center;gap:1.7cqw}
+.dots i{width:1.7cqw;height:1.7cqw;border-radius:50%;background:currentColor;opacity:.28}
+.dots i.on{opacity:.95}
+.sl.full{color:var(--b)}
+.sl.full>.ph,.sl.full>.shade{position:absolute;inset:0}
+.sl.full>.shade{background:linear-gradient(to top,color-mix(in srgb,var(--a) 95%,transparent) 0%,color-mix(in srgb,var(--a) 72%,transparent) 38%,transparent 72%)}
+.sl.full>.in{justify-content:flex-end}
+.sl.full .kick,.sl.full:not(.dark) .kick{color:var(--b);margin-top:0}
+.sl .t{font-size:10.6cqw;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;margin:.3em 0 .5em}
+.sl .hint{font:500 max(8px,3.3cqw) var(--fd);letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.sl .h{font-size:9.4cqw;line-height:1.02;letter-spacing:-.02em;text-wrap:balance;margin:3cqw 0 auto}
+.sl .h i,.sl .t i{color:var(--c)}
+.sl .li,.sl .row{border-top:1px solid color-mix(in srgb,currentColor 24%,transparent);padding:3.4cqw 0;font-size:5.5cqw;line-height:1.2}
+.sl .li{display:flex;gap:3.5cqw}
+.sl .li b{font:italic 400 5.5cqw var(--fs);color:var(--c);flex:none;width:6cqw}
+.sl:not(.dark) .li b,.sl:not(.dark) .row b{color:color-mix(in srgb,var(--c) 72%,var(--a))}
+.sl .row{display:grid;grid-template-columns:19cqw 1fr;gap:3cqw;align-items:baseline}
+.sl .row b{font:500 max(8px,3.9cqw) var(--fd);letter-spacing:.05em;color:var(--c)}
+.sl .round{width:36cqw;aspect-ratio:1;border-radius:50%;margin-bottom:auto;box-shadow:0 0 0 1px color-mix(in srgb,var(--b) 45%,transparent),0 0 0 2cqw color-mix(in srgb,var(--b) 8%,transparent)}
+.sl.cta .t{font-size:11.4cqw;margin:auto 0 .35em}
+.sl.cta .round+.t{margin-top:0}
+.sl .small{font:400 max(8.5px,4.4cqw)/1.4 var(--fd)}
+.sl .stick{align-self:flex-start;margin-top:6cqw;background:var(--c);color:var(--a);font:600 max(8.5px,4.2cqw) var(--fd);padding:.6em 1.15em;border-radius:99px}
+.car-ctl{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.car-ctl button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:400 15px var(--fd)}
+.car-ctl button:hover{border-color:var(--forest)}
+.phone{border-radius:20px;padding:5px;background:#1B1F1B;box-shadow:0 8px 22px rgba(27,31,27,.18)}
+.p-story{aspect-ratio:9/16;border-radius:16px;color:var(--b);box-shadow:none}
+.p-story>.shade{background:linear-gradient(to top,color-mix(in srgb,var(--a) 92%,transparent) 0%,color-mix(in srgb,var(--a) 55%,transparent) 40%,color-mix(in srgb,var(--a) 12%,transparent) 70%,color-mix(in srgb,var(--a) 45%,transparent) 100%)}
+.p-story>.in{padding:12cqw 10cqw 14cqw;justify-content:flex-end}
+.p-story .bars{position:absolute;top:5cqw;left:8cqw;right:8cqw;display:flex;gap:3px}
+.p-story .bars b{flex:1;height:2px;border-radius:2px;background:var(--b);opacity:.4}
+.p-story .bars b:first-child{opacity:1}
+.p-story .kick{font-size:max(8px,5cqw)}
+.p-story.top>.shade{background:linear-gradient(to bottom,color-mix(in srgb,var(--a) 94%,transparent) 0%,color-mix(in srgb,var(--a) 70%,transparent) 30%,transparent 58%)}
+.p-story.top>.in{justify-content:flex-start;padding-top:16cqw}
+.p-story .big{font-size:19cqw;line-height:.95;letter-spacing:-.02em;margin:.15em 0 .3em}
+.p-story .sub{font:500 max(8.5px,6cqw)/1.35 var(--fd)}
+.p-story .stick{align-self:flex-start;margin-top:9cqw;background:var(--b);color:var(--a);font:600 max(8.5px,5.6cqw) var(--fd);padding:.55em 1em;border-radius:99px}
+.sl .brand{font:italic 400 max(8.5px,4cqw)/1 var(--fs);text-align:center;margin-bottom:5cqw;opacity:.8}
+.fan{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+.fan img{width:31%;border-radius:1.6cqw;box-shadow:0 2cqw 6cqw rgba(0,0,0,.5)}
+.fan img:nth-child(1){transform:rotate(-9deg) translateY(3cqw)}
+.fan img:nth-child(2){transform:translateY(-2cqw) scale(1.08);z-index:1;margin:0 -3cqw}
+.fan img:nth-child(3){transform:rotate(9deg) translateY(3cqw)}
+.art{flex:1;min-height:0;background:center/contain no-repeat}
+.sl.flow .big{position:static;font-size:24cqw;line-height:.85;margin-top:5cqw;text-shadow:none}
+.sl.flow .ln{margin-top:2cqw}
+.sl .num{font:italic 400 34cqw/.85 var(--fs);color:var(--c);margin-top:auto;letter-spacing:-.03em}
+/* the tarot set wears the Forest Faye Tarot look: violet paper, silver ink, IM Fell */
+.set-event .p,.set-event .sl{font-family:"IM Fell English","EB Garamond",Georgia,serif}
+.set-event .sl{background:#3a2350 url(img/paper-violet.jpg);color:var(--b)}
+.set-event .sl.dark{background:#150d22 url(img/paper-night.jpg)}
+.set-event .kick,.set-event .sl:not(.dark) .kick{font:italic 400 max(9px,4.8cqw)/1.2 "IM Fell English",Georgia,serif;letter-spacing:0;text-transform:none;color:#b7bac5}
+.set-event .p-story .kick{font-size:max(9px,7cqw)}
+.set-event .brand{font-family:"IM Fell English",Georgia,serif;color:#b7bac5}
+.set-event .sl .arch{box-shadow:0 0 0 1px rgba(214,216,226,.55),0 0 0 1.6cqw rgba(214,216,226,.08)}
+.set-event .sl .big{font-family:"IM Fell English",Georgia,serif;color:var(--b)}
+.set-event .ttl i,.set-event .ln i{color:var(--b)}
+.set-event .meta,.set-event .p-story .sub{font-family:"EB Garamond",Georgia,serif;font-size:max(9px,4.3cqw)}
+.set-event .p-story .sub{font-size:max(9px,6.6cqw);font-weight:400}
+.set-event .sl .body{font-size:7.8cqw}
+.set-event .stick{background:#9b1f33;color:#ece5d8;font:italic 400 max(9px,6.2cqw) "EB Garamond",Georgia,serif}
+.p-story.light{background:#ece5d8 url(img/paper-cream.jpg);color:#3a2350}
+.p-story.light>.in{justify-content:flex-start;padding:15cqw 9cqw 13cqw}
+.p-story.light .arch{flex:1;min-height:0;border-radius:50cqw 50cqw 5px 5px;margin-bottom:8cqw;box-shadow:0 0 0 1px rgba(58,35,80,.35),0 0 0 2cqw rgba(58,35,80,.06)}
+.p-story.light .bars b{background:#3a2350}
+.set-event .p-story.light .kick{color:#7a6890}
+.set-training .p-story.light{background:var(--b);color:var(--a)}
+.set-training .p-story.light .bars b{background:var(--a)}
+.set-training .p-story.light .arch{box-shadow:0 0 0 1px color-mix(in srgb,var(--a) 35%,transparent),0 0 0 2cqw color-mix(in srgb,var(--a) 6%,transparent)}
+.set-training .p-story.light .stick{background:var(--a);color:var(--b)}
+.sl .sym{width:66cqw;margin:1cqw auto auto;display:block}
+.sl.symc .kick{margin-top:0}
+.sl.pop{background:var(--c);color:var(--a)}
+.sl.pop .kick,.sl.pop:not(.dark) .kick{color:var(--a);margin-top:0}
+.sl.pop .t{font-size:16.5cqw;line-height:.94;letter-spacing:-.03em;margin:auto 0 .45em}
+.sl.pop .t i{color:#fff}
+.work-f{padding:14px 20px;border-top:1px solid var(--line);font-size:15px;color:var(--dim)}
+
+/* what I make: the facts grid */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+.facts div{padding:18px 0;border-top:1px solid var(--line)}
+.facts .m{display:block;margin-bottom:6px;color:var(--green)}
+.facts b{display:block;font-size:19px;letter-spacing:-.015em;line-height:1.2}
+.facts span:not(.m){color:var(--dim);font-size:15.5px}
+
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.cols p+p{margin-top:14px}
+.note{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;position:relative;font-size:16px}
+.note::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:2px;background:var(--green)}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px);list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.steps li::before{content:"0" counter(s);display:block;font:500 12px var(--fm);color:var(--green);margin-bottom:12px}
+.steps b{display:block;font-size:18px;letter-spacing:-.015em;line-height:1.2;margin-bottom:5px}
+.steps span{font-size:15.5px;color:var(--dim)}
+
+/* form band */
+.ask{background:var(--forest);color:#EAF0EA;border-radius:20px;padding:clamp(22px,4vw,48px);margin:clamp(20px,4vh,40px) 0}
+.ask .cols{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.ask h2{font-weight:700;font-size:clamp(26px,3vw,38px);letter-spacing:-.03em;line-height:1.06}
+.ask h2 em{font-family:var(--fs);font-style:italic;font-weight:400;color:var(--green-br)}
+.ask .lede{color:var(--green-gh);margin-top:14px}
+#lead{background:var(--bg);color:var(--ink);border-radius:14px;padding:clamp(18px,2.6vw,30px);display:grid;gap:20px}
+label,legend{font-weight:600;font-size:15.5px;display:block;margin-bottom:7px}
+label small,legend small{font-weight:400;color:var(--dim)}
+#lead input[type=text],#lead input[type=url],#lead input[type=email],#lead select,textarea{width:100%;font:400 16.5px var(--fd);color:var(--ink);background:var(--card);border:1px solid #C3C6B9;border-radius:10px;padding:12px 13px}
+#lead input:focus,textarea:focus{border-color:var(--green);outline:2px solid rgba(37,107,65,.35);outline-offset:0}
+textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+fieldset{border:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:500;font-size:15px;background:var(--card);border:1px solid #C3C6B9;border-radius:99px;padding:7px 14px;cursor:pointer;display:flex;gap:7px;align-items:center}
+.chips input{accent-color:var(--forest)}
+.chips label:has(input:checked){background:#E3EEE6;border-color:var(--green)}
+.consent{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:#2E322E}
+.consent input{margin-top:4px;flex:none;width:17px;height:17px;accent-color:var(--forest)}
+.hp{position:absolute;left:-9999px}
+.err{color:var(--bad);font-size:14.5px;margin-top:6px}
+.msg{border-radius:10px;padding:13px 15px;font-size:15.5px}
+.msg.ok{background:#E3EEE6;color:#14401F}
+.msg.draft{background:#FBF1D3;color:#4A3600}
+[hidden]{display:none!important}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(20px,3.4vw,44px);align-items:start}
+.portrait{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.portrait img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.portrait figcaption{padding:10px 12px 12px}
+.portrait figcaption b{display:block;font-size:14.5px;letter-spacing:-.02em}
+.about p{max-width:58ch}
+.about p+p{margin-top:14px}
+.about a{color:var(--green)}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--dim)}
+
+@media(max-width:1000px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{position:static;height:auto;flex-direction:row;align-items:center;justify-content:space-between;border-right:0;border-bottom:1px solid var(--line);padding:14px 18px;gap:12px}
+  .rail::before{width:auto;right:0;bottom:auto;height:3px}
+  .rail .name{font-size:17px}
+  .rail .name::after,.rail>.m,.rail nav{display:none}
+}
+@media(max-width:760px){
+  .stage{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px}
+  .slot{flex:0 0 74%;scroll-snap-align:center}
+  .slot.s-story{flex-basis:48%}
+  .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols,.ask .cols{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .two,.facts,.steps{grid-template-columns:minmax(0,1fr)}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .portrait{max-width:200px}
+  .quick{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rail nav a{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<aside class="rail">
+  <a class="name" href="https://fayepapadopoulos.com">Faye Papadopoulos<br>Saldana</a>
+  <span class="m" data-i="rail-sub">Design for<br>Arivela hosts</span>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="lang-en" aria-pressed="true">EN</button>
+    <button type="button" id="lang-de" aria-pressed="false">DE</button>
+  </div>
+  <nav aria-label="Page">
+    <a href="#examples" data-i="n1">01 / Examples</a>
+    <a href="#make" data-i="n2">02 / What I make</a>
+    <a href="#how" data-i="n3">03 / How it works</a>
+    <a href="#ask" data-i="n4">04 / Send your link</a>
+    <a href="#who" data-i="n5">05 / Who I am</a>
+  </nav>
+</aside>
+
+<main class="col">
+
+<header class="hero">
+  <div class="eyebrow">
+    <span class="chip" data-i="chip">An Arivela service</span>
+    <span class="m" data-i="eyebrow">Graphic designer · Berlin · host on Arivela</span>
+  </div>
+  <h1><span data-i="h1a">Posts for your retreat, training or event, made for</span> <em data-i="h1b">your own channels.</em></h1>
+  <p class="sub" data-i="sub">Send me the link to your Arivela profile. I read what you offer and write back with a concrete offer: what I would make, what it costs and when you would have it.</p>
+  <form class="quick" id="quick" novalidate>
+    <input type="url" id="q-profile" aria-label="Link to your Arivela profile" placeholder="arivela-collective.com/your-profile" autocomplete="url">
+    <button class="btn" type="submit" data-i="q-cta">Send my link</button>
+  </form>
+  <p class="fine" data-i="fine">Sending the link costs nothing and commits you to nothing.</p>
+</header>
+
+<section class="sec" id="examples">
+  <div class="sec-h"><h2 data-i="ex-h">One listing, three formats</h2><span class="m" data-i="ex-c">3 examples</span></div>
+  <p class="lede" data-i="ex-l">Everything a post needs is already in a listing: the date, the place, the price, what happens in the room. Pick a kind of offering to see what I would make from it.</p>
+  <div class="work">
+    <div class="work-h">
+      <div><b id="set-title"></b><span class="m" id="set-sub"></span></div>
+      <div class="tabs" role="tablist" aria-label="Example">
+        <button type="button" role="tab" data-set="event" aria-selected="true" data-i="t-event">Event</button>
+        <button type="button" role="tab" data-set="retreat" aria-selected="false" data-i="t-retreat">Retreat</button>
+        <button type="button" role="tab" data-set="training" aria-selected="false" data-i="t-training">Training</button>
+      </div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <p class="work-f" id="set-note"></p>
+  </div>
+</section>
+
+<section class="sec" id="make">
+  <div class="sec-h"><h2 data-i="m-h">What I can make for you</h2></div>
+  <div class="facts">
+    <div><span class="m" data-i="m1k">Feed</span><b data-i="m1">Event posts</b><span data-i="m1d">One image that says what, when, where and how to join.</span></div>
+    <div><span class="m" data-i="m2k">Feed</span><b data-i="m2">Carousels</b><span data-i="m2d">Several slides for a programme, a method or the days of a retreat.</span></div>
+    <div><span class="m" data-i="m3k">Stories</span><b data-i="m3">Story sets</b><span data-i="m3d">Announcement, reminder and last places.</span></div>
+    <div><span class="m" data-i="m4k">Video</span><b data-i="m4">Reel covers</b><span data-i="m4d">So your grid still reads as one feed when you post video.</span></div>
+    <div><span class="m" data-i="m5k">Print</span><b data-i="m5">Posters and flyers</b><span data-i="m5d">For the studio door, the café board and the venue.</span></div>
+    <div><span class="m" data-i="m6k">Everything</span><b data-i="m6">A launch set</b><span data-i="m6d">One retreat or training in one look, from first notice to last call.</span></div>
+  </div>
+  <div style="margin-top:34px;max-width:62ch">
+    <p data-i="y-1">Everything I make is yours to use however you want: on your own Instagram, in your newsletter, in print, and on your Arivela listings and profile. It uses your photos, your colours and your way of speaking.</p>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="sec-h"><h2 data-i="s-h">How it works</h2></div>
+  <ol class="steps">
+    <li><b data-i="s1">You send your link</b><span data-i="s1d">Your Arivela profile, and what you are looking for.</span></li>
+    <li><b data-i="s2">I read your profile</b><span data-i="s2d">Your offerings, your dates, your photos, your current feed.</span></li>
+    <li><b data-i="s3">You get a concrete offer</b><span data-i="s3d">By email: the pieces, the price and the delivery date.</span></li>
+    <li><b data-i="s4">You decide</b><span data-i="s4d">If you say yes, I start. If not, that is the end of it.</span></li>
+  </ol>
+</section>
+
+<section class="ask" id="ask">
+  <div class="cols">
+    <div>
+      <h2><span data-i="f-h1">Send me your</span> <em data-i="f-h2">Arivela profile.</em></h2>
+      <p class="lede" data-i="f-l">The link is all I need to start. Telling me what you are looking for helps me make the offer fit.</p>
+    </div>
+    <form id="lead" name="arivela-design-lead" method="POST" data-netlify="true" netlify-honeypot="company" novalidate>
+      <input type="hidden" name="form-name" value="arivela-design-lead">
+      <input type="hidden" name="language" id="f-lang" value="en">
+      <p class="hp"><label>Leave empty <input type="text" name="company" id="f-company" tabindex="-1" autocomplete="off"></label></p>
+      <div>
+        <label for="f-profile" data-i="l-profile">Link to your Arivela profile</label>
+        <input type="url" id="f-profile" name="profile" required placeholder="https://arivela-collective.com/…" autocomplete="url">
+        <p class="err" id="e-profile" hidden data-i="e-profile">Please paste a link that starts with arivela-collective.com.</p>
+      </div>
+      <div class="two">
+        <div>
+          <label for="f-name" data-i="l-name">Your name</label>
+          <input type="text" id="f-name" name="name" required autocomplete="name">
+        </div>
+        <div>
+          <label for="f-email" data-i="l-email">Email for my reply</label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+        </div>
+      </div>
+      <p class="err" id="e-contact" hidden data-i="e-contact">Please add your name and an email address I can reply to.</p>
+      <fieldset>
+        <legend><span data-i="l-want">What are you looking for?</span> <small data-i="l-want-s">Tick all that fit.</small></legend>
+        <div class="chips">
+          <label><input type="checkbox" id="f-w1" name="looking-for" value="event posts"><span data-i="m1">Event posts</span></label>
+          <label><input type="checkbox" id="f-w2" name="looking-for" value="carousels"><span data-i="m2">Carousels</span></label>
+          <label><input type="checkbox" id="f-w3" name="looking-for" value="story sets"><span data-i="m3">Story sets</span></label>
+          <label><input type="checkbox" id="f-w4" name="looking-for" value="reel covers"><span data-i="m4">Reel covers</span></label>
+          <label><input type="checkbox" id="f-w5" name="looking-for" value="posters and flyers"><span data-i="m5">Posters and flyers</span></label>
+          <label><input type="checkbox" id="f-w6" name="looking-for" value="launch set"><span data-i="m6">A launch set</span></label>
+          <label><input type="checkbox" id="f-w7" name="looking-for" value="whole feed look"><span data-i="w7">A whole look for my feed</span></label>
+          <label><input type="checkbox" id="f-w8" name="looking-for" value="not sure"><span data-i="w8">Not sure yet, suggest something</span></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span data-i="l-for">What is it for?</span> <small data-i="opt">(optional)</small></legend>
+        <div class="chips">
+          <label><input type="checkbox" id="f-k1" name="for" value="retreat"><span data-i="k1">Retreat</span></label>
+          <label><input type="checkbox" id="f-k2" name="for" value="training"><span data-i="k2">Training</span></label>
+          <label><input type="checkbox" id="f-k3" name="for" value="event"><span data-i="k3">Event or workshop</span></label>
+          <label><input type="checkbox" id="f-k4" name="for" value="sessions"><span data-i="k4">1:1 sessions</span></label>
+        </div>
+      </fieldset>
+      <div>
+        <label for="f-when"><span data-i="l-when">When do you need it?</span> <small data-i="opt2">(optional)</small></label>
+        <input type="text" id="f-when" name="needed-by" data-ph="ph-when" placeholder="For example: the retreat opens for booking on 1 March.">
+      </div>
+      <div>
+        <label for="f-budget"><span data-i="l-budget">Rough budget</span> <small data-i="opt4">(optional)</small></label>
+        <select id="f-budget" name="budget">
+          <option value="" data-i="b-0">Choose one</option>
+          <option value="under-100" data-i="b-1">Under €100</option>
+          <option value="100-300" data-i="b-2">€100 to €300</option>
+          <option value="300-600" data-i="b-3">€300 to €600</option>
+          <option value="over-600" data-i="b-4">More than €600</option>
+          <option value="not-sure" data-i="b-5">Not sure yet, tell me what it would cost</option>
+        </select>
+      </div>
+      <div>
+        <label for="f-note"><span data-i="l-note">Tell me more</span> <small data-i="opt3">(optional)</small></label>
+        <textarea id="f-note" name="note" data-ph="ph-note" placeholder="What you want people to do when they see it, your Instagram name, what you have tried so far."></textarea>
+      </div>
+      <label class="consent" for="f-consent"><input type="checkbox" id="f-consent" name="consent" value="yes" required><span data-i="consent">Faye Papadopoulos Saldana may use these details to reply to my request. They are not used for anything else.</span></label>
+      <p class="err" id="e-consent" hidden data-i="e-consent">Please tick the box so I am allowed to reply.</p>
+      <div><button class="btn" type="submit" data-i="cta">Send my profile link</button></div>
+      <p class="msg ok" id="m-ok" hidden role="status" data-i="m-ok">Sent. I will read your profile and reply by email.</p>
+      <p class="msg draft" id="m-draft" hidden role="status" data-i="m-draft">This is a draft of the page, so nothing was sent. The form works once the page is online.</p>
+      <p class="err" id="m-fail" hidden role="alert" data-i="m-fail">That did not go through. Please check your connection and send it again.</p>
+    </form>
+  </div>
+</section>
+
+<section class="sec" id="who">
+  <div class="sec-h"><h2 data-i="a-h">Who you would be working with</h2></div>
+  <div class="about">
+    <figure class="portrait">
+      <img src="faye.jpg" alt="Faye Papadopoulos Saldana" loading="lazy">
+      <figcaption><b>Faye Papadopoulos Saldana</b><span class="m" data-i="a-cap">Graphic designer, Berlin</span></figcaption>
+    </figure>
+    <div>
+      <p data-i="a-1">I am Faye Papadopoulos Saldana, a graphic designer in Berlin. I design brand systems, editorial work and social media, and I run the Instagram for a small number of clients.</p>
+      <p data-i="a-2">I am also a host on Arivela myself.</p>
+      <p><a href="https://arivela-collective.com/hosts/faye-papadopoulos-saldana" data-i="a-4">My host profile on Arivela</a></p>
+      <p><a href="https://fayepapadopoulos.com" data-i="a-3">See my work at fayepapadopoulos.com</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="m" data-i="ft">Design for Arivela hosts · Faye Papadopoulos Saldana · Berlin</span>
+  <span class="m"><a href="#impressum-todo" data-i="imp">Impressum</a> · <a href="#privacy-todo" data-i="prv">Privacy</a></span>
+</footer>
+
+</main>
+</div>
+
+<script>
+/* ── example posts ─────────────────────────────────────────── */
+const SETS = {
+  event:{
+    title:{en:'Intro to Tarot, Berlin',de:'Intro to Tarot, Berlin'},
+    sub:{en:'Event · my own listing on Arivela',de:'Event · mein eigener Eintrag auf Arivela'},
+    note:{en:'A real listing: my beginner workshop at Honey Lou Bar, in the look of my own tarot brand, Forest Faye Tarot. The photos are mine.',de:'Ein echter Eintrag: mein Einsteiger-Workshop in der Honey Lou Bar, im Look meiner eigenen Tarot-Marke Forest Faye Tarot. Die Fotos sind meine.'},
+    brand:'forest faye tarot at honey lou',
+    post:{img:'bar-reading.jpg',pos:'52% 40%',k:'forest faye tarot at honey lou',t:'intro to <i>tarot</i>',m:['wednesday 2 december · 8pm','honey lou bar, neukölln','€13 · in english']},
+    slides:[{cards:['rws-fool.jpg','rws-priestess.jpg','rws-star.jpg'],big:'22',ln:'major arcana, <i>one evening</i>'},{art:'star-wheel.png',k:'what we do',b:'major and minor arcana, symbols and numbers.'},{art:'luna.png',k:'bring',b:'your own deck, if you have one.'},{img:'altar-wide.jpg',pos:'40% 45%',k:'afterwards',b:'readings from 21:30, by donation.'}],
+    story:{light:true,img:'studio-portrait-2.jpg',pos:'50% 12%',k:'tonight',big:'8pm',sub:'honey lou bar<br>anzengruberstr. 3',st:'tickets: link in bio'}
+  },
+  retreat:{
+    title:{en:'A weekend of tarot and silence',de:'Ein Wochenende Tarot und Stille'},
+    sub:{en:'Retreat · invented example',de:'Retreat · erfundenes Beispiel'},
+    note:{en:'An invented retreat, in German, built from my own photos to show a brighter, quieter look. Yours would use your photos.',de:'Ein erfundenes Retreat, aus meinen eigenen Fotos gebaut, um einen helleren, ruhigeren Look zu zeigen. Deins würde deine Fotos nutzen.'},
+    post:{img:'studio-portrait.jpg',pos:'50% 20%',k:'Retreat · Berlin',t:'Ein Wochenende <i>Tarot</i> und Stille',m:['12. bis 14. Juni','Kleine Gruppe, 10 Plätze','Meditation, Legungen, Schweigen']},
+    slides:[
+      {type:'cover',img:'laying-cards.jpg',pos:'50% 70%',k:'Retreat · 12. bis 14. Juni · Berlin',t:'Drei Tage, an denen <i>niemand</i> etwas von dir will.',hint:'Wischen →'},
+      {type:'list',k:'Für dich, wenn',h:'du gerade vieles bist, nur nicht <i>still</i>.',items:['du Tarot lernen willst, ohne Lehrbuch.','dein Kopf seit Wochen zu laut ist.','du lieber in kleiner Runde bist.']},
+      {type:'rows',dark:true,k:'So sieht ein Tag aus',h:'Wenig Programm, <i>viel Raum</i>.',rows:[['08:00','Meditation'],['09:30','Eine Karte für den Tag'],['13:00','Zeit für dich'],['19:00','Legungen im Kreis'],['21:00','Stille bis zum Morgen']]},
+      {type:'photo',img:'studio-wide.jpg',pos:'50% 55%',k:'Der Ort',b:'Ein helles Studio in Berlin. Zehn Plätze, keine Schuhe.'},
+      {type:'cta',dark:true,img:'altar.jpg',pos:'50% 62%',t:'Noch 3 von 10 Plätzen.',small:'12. bis 14. Juni · Anmeldung über den Link in der Bio',st:'Zum Retreat'}],
+    story:{img:'card-circle.jpg',pos:'50% 40%',k:'Noch 3 Plätze',big:'12. bis<br>14. Juni',sub:'Ein Wochenende Tarot<br>und Stille',st:'Zum Retreat'}
+  },
+  training:{
+    title:{en:'Conscious dance facilitator training',de:'Conscious dance facilitator training'},
+    sub:{en:'Training · invented example',de:'Ausbildung · erfundenes Beispiel'},
+    note:{en:'An invented training, built from my own photos. A longer offering needs a carousel that walks through it and a story for the early rate.',de:'Eine erfundene Ausbildung, aus meinen eigenen Fotos gebaut. Ein längeres Angebot braucht ein Karussell, das hindurchführt, und eine Story für den Frühbucherpreis.'},
+    post:{split:true,img:'dance-1.jpg',pos:'50% 62%',k:'Training · 6 weekends',t:'Dance <i>facilitator</i> training',m:['Starts 6 March','In person, small group','Early rate until 31 January']},
+    slides:[
+      {type:'sym',dark:true,k:'Training · starts 6 March',t:'Learn to hold a <i>dance floor</i>.',hint:'Swipe →'},
+      {type:'list',k:'This is for you if',h:'you already move, and want to <i>lead</i>.',items:['you dance every week and want to guide it.','you teach yoga and want fewer words.','you have a room and no programme for it.']},
+      {type:'rows',dark:true,k:'Six weekends',h:'From your own practice to <i>your own session</i>.',rows:[['1 – 2','Your own practice, and how a body warms up'],['3 – 4','Building a set, then guiding a group'],['5 – 6','Your first full session, with feedback']]},
+      {type:'num',num:'12',k:'People, at most',b:'So everyone leads a full session before we finish.'},
+      {type:'cta',dark:true,t:'Early rate until 31 January.',small:'Starts 6 March · in person · dates and price at the link in bio',st:'See the dates'}],
+    story:{light:true,img:'dance-3.jpg',pos:'50% 85%',k:'Early rate ends',big:'31 Jan',sub:'Conscious dance<br>facilitator training',st:'See the dates'}
+  }
+};
+const SYM = (() => {
+  const P = 'M0 0C24 -26 26 -66 0 -96C-26 -66 -24 -26 0 0Z';
+  const ring = (n,off,sc,attr) => Array.from({length:n},(_,k)=>`<path d="${P}" transform="rotate(${off+k*360/n}) scale(${sc})" ${attr}/>`).join('');
+  return '<svg class="sym" viewBox="-110 -110 220 220" fill="none" stroke-linejoin="round" aria-hidden="true">'
+    + '<circle r="104" stroke="currentColor" stroke-width=".6" stroke-dasharray="1 5" stroke-linecap="round" opacity=".6"/>'
+    + ring(12,15,1,'stroke="currentColor" stroke-width=".8" opacity=".55" vector-effect="non-scaling-stroke"')
+    + ring(6,0,.8,'stroke="currentColor" stroke-width=".9" opacity=".9" vector-effect="non-scaling-stroke"')
+    + ring(6,30,.48,'stroke="var(--c)" stroke-width="1.3" vector-effect="non-scaling-stroke"')
+    + '<circle r="7" fill="var(--a)" stroke="var(--c)" stroke-width="1.3"/><circle r="2.2" fill="var(--c)"/>'
+    + '</svg>';
+})();
+const LBL = {
+  en:{post:'Post · 4:5',car:'Carousel · swipe',story:'Story · 9:16',prev:'Previous slide',next:'Next slide'},
+  de:{post:'Post · 4:5',car:'Karussell · wischen',story:'Story · 9:16',prev:'Vorheriger Slide',next:'Nächster Slide'}
+};
+let lang = 'en', current = 'event';
+
+function renderSet(){
+  const s = SETS[current], L = LBL[lang], n = s.slides.length;
+  const ph = (x, cls) => `<div class="ph ${cls||''}" style="background-image:url('img/${x.img}');--pos:${x.pos}"></div>`;
+  document.getElementById('set-title').textContent = s.title[lang];
+  document.getElementById('set-sub').textContent = s.sub[lang];
+  document.getElementById('set-note').textContent = s.note[lang];
+  const vis = x => x.cards ? `<div class="fan">${x.cards.map(c=>`<img src="img/${c}" alt="">`).join('')}</div>`
+    : x.art ? `<div class="art" style="background-image:url('img/${x.art}')"></div>`
+    : x.img ? ph(x,'arch') : '';
+  const brand = s.brand ? `<div class="brand">${s.brand}</div>` : '';
+  const dots = i => `<span class="dots">${s.slides.map((_,j)=>`<i${j===i?' class="on"':''}></i>`).join('')}</span>`;
+  const slide = (x,i) => {
+    const kick = x.k ? `<div class="kick">${x.k}</div>` : '';
+    let cls = '', body = '';
+    switch (x.type) {
+      case 'cover': cls='full'; body=`${ph(x)}<div class="shade"></div><div class="in">${kick}<div class="t">${x.t}</div><div class="hint">${x.hint}</div></div>`; break;
+      case 'list':  body=`<div class="in">${kick}<div class="h">${x.h}</div>${x.items.map((t,j)=>`<div class="li"><b>${j+1}</b><span>${t}</span></div>`).join('')}</div>`; break;
+      case 'rows':  body=`<div class="in">${kick}<div class="h">${x.h}</div>${x.rows.map(r=>`<div class="row"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`; break;
+      case 'num':   body=`<div class="in"><div class="num">${x.num}</div>${kick}<div class="body">${x.b}</div></div>`; break;
+      case 'pop':   cls='pop'; body=`<div class="in">${kick}<div class="t">${x.t}</div><div class="hint">${x.hint}</div></div>`; break;
+      case 'sym':   cls='symc'; body=`<div class="in">${SYM}${kick}<div class="t">${x.t}</div><div class="hint">${x.hint}</div></div>`; break;
+      case 'cta':   cls='cta'; body=`<div class="in">${x.img?ph(x,'round'):''}<div class="t">${x.t}</div><div class="small">${x.small}</div><span class="stick">${x.st}</span></div>`; break;
+      default:
+        if (x.big) { cls='cover'+(x.img?'':' flow'); body=`<div class="in">${brand}${vis(x)}<div class="big">${x.big}</div><div class="ln">${x.ln}</div></div>`; }
+        else body=`<div class="in">${brand}${vis(x)}${kick}<div class="body">${x.b}</div></div>`;
+    }
+    const dark = x.dark ?? (!x.type && !x.big && i%2===1);
+    return `<div class="sl ${cls}${dark?' dark':''}">${body}${dots(i)}</div>`;
+  };
+  const slides = s.slides.map(slide).join('');
+  const stage = document.getElementById('stage');
+  stage.className = 'stage set-' + current;
+  stage.innerHTML =
+    `<div class="slot"><div class="p p-post${s.post.split?' split':''}">${ph(s.post)}<div class="shade"></div><div class="in"><div class="kick">${s.post.k}</div><div class="ttl">${s.post.t}</div><div class="meta">${s.post.m.join('<br>')}</div></div></div><span class="m">${L.post}</span></div>
+     <div class="slot"><div class="car" id="car" tabindex="0" aria-label="${L.car}">${slides}</div><div class="car-ctl"><span class="m">${L.car}</span><span><button type="button" id="car-prev" aria-label="${L.prev}">←</button> <button type="button" id="car-next" aria-label="${L.next}">→</button></span></div></div>
+     <div class="slot s-story"><div class="phone"><div class="p p-story${s.story.top?' top':''}${s.story.light?' light':''}">${s.story.light?'':ph(s.story)+'<div class="shade"></div>'}<div class="in"><div class="bars"><b></b><b></b><b></b></div>${s.story.light?ph(s.story,'arch'):''}<div class="kick">${s.story.k}</div><div class="big">${s.story.big}</div><div class="sub">${s.story.sub}</div><span class="stick">${s.story.st}</span></div></div></div><span class="m">${L.story}</span></div>`;
+  const car = document.getElementById('car');
+  const go = d => car.scrollBy({left:d*car.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  document.getElementById('car-prev').onclick = () => go(-1);
+  document.getElementById('car-next').onclick = () => go(1);
+  car.onkeydown = e => { if(e.key==='ArrowRight'){go(1);e.preventDefault()} if(e.key==='ArrowLeft'){go(-1);e.preventDefault()} };
+}
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+  current = b.dataset.set;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  renderSet();
+}));
+
+/* ── language ──────────────────────────────────────────────── */
+const DE = {
+  "rail-sub":"Design für<br>Arivela-Hosts",
+  "n1":"01 / Beispiele","n2":"02 / Was ich gestalte","n3":"03 / Ablauf","n4":"04 / Link senden","n5":"05 / Wer ich bin",
+  "chip":"Ein Arivela-Service","eyebrow":"Grafikdesignerin · Berlin · Host auf Arivela",
+  "h1a":"Posts für dein Retreat, deine Ausbildung oder dein Event, gemacht für","h1b":"deine eigenen Kanäle.",
+  "sub":"Schick mir den Link zu deinem Arivela-Profil. Ich lese, was du anbietest, und antworte mit einem konkreten Angebot: was ich gestalten würde, was es kostet und wann du es hättest.",
+  "q-cta":"Link senden","cta":"Profil-Link senden",
+  "fine":"Den Link zu schicken kostet nichts und verpflichtet dich zu nichts.",
+  "ex-h":"Ein Eintrag, drei Formate","ex-c":"3 Beispiele",
+  "ex-l":"Alles, was ein Post braucht, steht schon im Eintrag: Termin, Ort, Preis und was im Raum passiert. Wähle eine Art von Angebot und sieh, was ich daraus machen würde.",
+  "t-event":"Event","t-retreat":"Retreat","t-training":"Ausbildung",
+  "m-h":"Was ich für dich gestalten kann",
+  "m1k":"Feed","m1":"Event-Posts","m1d":"Ein Bild, das sagt, was, wann, wo und wie man dabei ist.",
+  "m2k":"Feed","m2":"Karussells","m2d":"Mehrere Slides für ein Programm, eine Methode oder die Tage eines Retreats.",
+  "m3k":"Storys","m3":"Story-Sets","m3d":"Ankündigung, Erinnerung und letzte Plätze.",
+  "m4k":"Video","m4":"Reel-Cover","m4d":"Damit dein Profil auch mit Videos wie ein Feed aussieht.",
+  "m5k":"Druck","m5":"Poster und Flyer","m5d":"Für die Studiotür, das Café-Brett und den Veranstaltungsort.",
+  "m6k":"Alles","m6":"Ein Launch-Set","m6d":"Ein Retreat oder eine Ausbildung in einem Look, von der ersten Ankündigung bis zum letzten Aufruf.",
+  "y-1":"Alles, was ich gestalte, gehört dir und du nutzt es, wie du willst: auf deinem eigenen Instagram, im Newsletter, im Druck und in deinen Arivela-Einträgen und deinem Profil. Es nutzt deine Fotos, deine Farben und deine Art zu sprechen.",
+  "s-h":"So läuft es ab",
+  "s1":"Du schickst deinen Link","s1d":"Dein Arivela-Profil und was du suchst.",
+  "s2":"Ich lese dein Profil","s2d":"Deine Angebote, deine Termine, deine Fotos, deinen aktuellen Feed.",
+  "s3":"Du bekommst ein konkretes Angebot","s3d":"Per E-Mail: die Teile, der Preis und der Liefertermin.",
+  "s4":"Du entscheidest","s4d":"Wenn du Ja sagst, fange ich an. Wenn nicht, ist die Sache damit erledigt.",
+  "f-h1":"Schick mir dein","f-h2":"Arivela-Profil.",
+  "f-l":"Der Link reicht mir zum Anfangen. Wenn du mir sagst, was du suchst, passt das Angebot besser.",
+  "l-profile":"Link zu deinem Arivela-Profil",
+  "e-profile":"Bitte füge einen Link ein, der mit arivela-collective.com beginnt.",
+  "l-name":"Dein Name","l-email":"E-Mail für meine Antwort",
+  "e-contact":"Bitte gib deinen Namen und eine E-Mail-Adresse an, an die ich antworten kann.",
+  "l-want":"Was suchst du?","l-want-s":"Kreuze alles an, was passt.",
+  "w7":"Einen ganzen Look für meinen Feed","w8":"Noch unsicher, mach einen Vorschlag",
+  "l-for":"Wofür ist es?","opt":"(freiwillig)","opt2":"(freiwillig)","opt3":"(freiwillig)",
+  "k1":"Retreat","k2":"Ausbildung","k3":"Event oder Workshop","k4":"1:1-Sessions",
+  "l-budget":"Ungefähres Budget","opt4":"(freiwillig)","b-0":"Bitte wählen","b-1":"Unter 100 €","b-2":"100 bis 300 €","b-3":"300 bis 600 €","b-4":"Mehr als 600 €","b-5":"Weiß ich noch nicht, sag mir, was es kosten würde",
+  "l-when":"Bis wann brauchst du es?","ph-when":"Zum Beispiel: Das Retreat ist ab 1. März buchbar.",
+  "l-note":"Erzähl mir mehr",
+  "ph-note":"Was Menschen tun sollen, wenn sie es sehen, dein Instagram-Name, was du bisher versucht hast.",
+  "consent":"Faye Papadopoulos Saldana darf diese Angaben nutzen, um auf meine Anfrage zu antworten. Sie werden für nichts anderes verwendet.",
+  "e-consent":"Bitte setze das Häkchen, damit ich dir antworten darf.",
+  "m-ok":"Gesendet. Ich lese dein Profil und antworte per E-Mail.",
+  "m-draft":"Das ist ein Entwurf der Seite, deshalb wurde nichts gesendet. Das Formular funktioniert, sobald die Seite online ist.",
+  "m-fail":"Das hat nicht geklappt. Bitte prüfe deine Verbindung und sende es noch einmal.",
+  "a-h":"Mit wem du arbeiten würdest","a-cap":"Grafikdesignerin, Berlin",
+  "a-1":"Ich bin Faye Papadopoulos Saldana, Grafikdesignerin in Berlin. Ich gestalte Markenauftritte, Editorial und Social Media und betreue das Instagram einiger weniger Kundinnen und Kunden.",
+  "a-2":"Ich bin selbst Host auf Arivela.",
+  "a-4":"Mein Host-Profil auf Arivela",
+  "a-3":"Meine Arbeiten auf fayepapadopoulos.com",
+  "ft":"Design für Arivela-Hosts · Faye Papadopoulos Saldana · Berlin",
+  "imp":"Impressum","prv":"Datenschutz"
+};
+const EN = {};
+document.querySelectorAll('[data-i]').forEach(el => { if(!(el.dataset.i in EN)) EN[el.dataset.i] = el.innerHTML; });
+document.querySelectorAll('[data-ph]').forEach(el => { EN[el.dataset.ph] = el.placeholder; });
+
+function setLang(l){
+  lang = l;
+  const t = l === 'de' ? DE : EN;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i]').forEach(el => { if (t[el.dataset.i]) el.innerHTML = t[el.dataset.i]; });
+  document.querySelectorAll('[data-ph]').forEach(el => { if (t[el.dataset.ph]) el.placeholder = t[el.dataset.ph]; });
+  document.getElementById('lang-en').setAttribute('aria-pressed', l === 'en');
+  document.getElementById('lang-de').setAttribute('aria-pressed', l === 'de');
+  document.getElementById('f-lang').value = l;
+  document.getElementById('q-profile').placeholder = l === 'de' ? 'arivela-collective.com/dein-profil' : 'arivela-collective.com/your-profile';
+  document.title = l === 'de' ? 'Design für Arivela-Hosts, von Faye Papadopoulos Saldana' : 'Design for Arivela hosts, by Faye Papadopoulos Saldana';
+  renderSet();
+}
+document.getElementById('lang-en').addEventListener('click', () => setLang('en'));
+document.getElementById('lang-de').addEventListener('click', () => setLang('de'));
+/* German visitors, and anyone arriving on #de from the German email, start in German */
+setLang(location.hash === '#de' || (location.hash !== '#en' && (navigator.language || '').toLowerCase().startsWith('de')) ? 'de' : 'en');
+
+/* ── forms ─────────────────────────────────────────────────── */
+const form = document.getElementById('lead');
+const show = (id, on) => { document.getElementById(id).hidden = !on; };
+/* the field under the headline carries the link down to the full form */
+document.getElementById('quick').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = document.getElementById('q-profile').value.trim();
+  if (v) form.profile.value = v;
+  document.getElementById('ask').scrollIntoView();
+  (v ? form.elements['name'] : form.profile).focus({preventScroll:true});
+});
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  ['m-ok','m-draft','m-fail'].forEach(id => show(id, false));
+  const profile = form.profile.value.trim();
+  const okProfile = /^(https?:\/\/)?(www\.)?arivela-collective\.com\/\S+/i.test(profile);
+  const okContact = form.elements['name'].value.trim() !== '' && /^\S+@\S+\.\S+$/.test(form.email.value.trim());
+  const okConsent = form.consent.checked;
+  show('e-profile', !okProfile); show('e-contact', !okContact); show('e-consent', !okConsent);
+  if (!okProfile) { form.profile.focus(); return; }
+  if (!okContact || !okConsent) return;
+  /* The form posts to Netlify Forms. Anywhere else (a preview, a local file) it has nowhere to go. */
+  const online = location.protocol === 'https:' && !/claude|localhost|127\.0\.0\.1/.test(location.hostname);
+  if (!online) { show('m-draft', true); return; }
+  try {
+    const r = await fetch('/', { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(new FormData(form)).toString() });
+    if (!r.ok) throw new Error(r.status);
+    const keep = form.language.value;
+    form.reset(); form.language.value = keep;
+    show('m-ok', true);
+  } catch (err) { show('m-fail', true); }
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

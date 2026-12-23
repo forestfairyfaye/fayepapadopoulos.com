@@ -296,9 +296,9 @@ footer a{color:var(--dim)}
     <button type="button" id="lang-de" aria-pressed="false">DE</button>
   </div>
   <nav aria-label="Page">
-    <a href="#examples" data-i="n1">01 / Examples</a>
-    <a href="#make" data-i="n2">02 / What I make</a>
-    <a href="#how" data-i="n3">03 / How it works</a>
+    <a href="#how" data-i="n3">01 / How it works</a>
+    <a href="#examples" data-i="n1">02 / Examples</a>
+    <a href="#make" data-i="n2">03 / What I make</a>
     <a href="#ask" data-i="n4">04 / Send your link</a>
     <a href="#who" data-i="n5">05 / Who I am</a>
   </nav>
@@ -319,6 +319,16 @@ footer a{color:var(--dim)}
   </form>
   <p class="fine" data-i="fine">Sending the link costs nothing and commits you to nothing.</p>
 </header>
+
+<section class="sec" id="how">
+  <div class="sec-h"><h2 data-i="s-h">How it works</h2></div>
+  <ol class="steps">
+    <li><b data-i="s1">You send your link</b><span data-i="s1d">Your Arivela profile, and what you are looking for.</span></li>
+    <li><b data-i="s2">I read your profile</b><span data-i="s2d">Your offerings, your dates, your photos, your current feed.</span></li>
+    <li><b data-i="s3">You get a concrete offer</b><span data-i="s3d">By email: the pieces, the price and the delivery date.</span></li>
+    <li><b data-i="s4">You decide</b><span data-i="s4d">If you say yes, I start. If not, that is the end of it.</span></li>
+  </ol>
+</section>
 
 <section class="sec" id="examples">
   <div class="sec-h"><h2 data-i="ex-h">One listing, three formats</h2><span class="m" data-i="ex-c">3 examples</span></div>
@@ -352,15 +362,6 @@ footer a{color:var(--dim)}
   </div>
 </section>
 
-<section class="sec" id="how">
-  <div class="sec-h"><h2 data-i="s-h">How it works</h2></div>
-  <ol class="steps">
-    <li><b data-i="s1">You send your link</b><span data-i="s1d">Your Arivela profile, and what you are looking for.</span></li>
-    <li><b data-i="s2">I read your profile</b><span data-i="s2d">Your offerings, your dates, your photos, your current feed.</span></li>
-    <li><b data-i="s3">You get a concrete offer</b><span data-i="s3d">By email: the pieces, the price and the delivery date.</span></li>
-    <li><b data-i="s4">You decide</b><span data-i="s4d">If you say yes, I start. If not, that is the end of it.</span></li>
-  </ol>
-</section>
 
 <section class="ask" id="ask">
   <div class="cols">
@@ -570,7 +571,7 @@ document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click
 /* ── language ──────────────────────────────────────────────── */
 const DE = {
   "rail-sub":"Design für<br>Arivela-Hosts",
-  "n1":"01 / Beispiele","n2":"02 / Was ich gestalte","n3":"03 / Ablauf","n4":"04 / Link senden","n5":"05 / Wer ich bin",
+  "n1":"02 / Beispiele","n2":"03 / Was ich gestalte","n3":"01 / Ablauf","n4":"04 / Link senden","n5":"05 / Wer ich bin",
   "chip":"Ein Arivela-Service","eyebrow":"Grafikdesignerin · Berlin · Host auf Arivela",
   "h1a":"Posts für dein Retreat, deine Ausbildung oder dein Event, gemacht für","h1b":"deine eigenen Kanäle.",
   "sub":"Schick mir den Link zu deinem Arivela-Profil. Ich lese, was du anbietest, und antworte mit einem konkreten Angebot: was ich gestalten würde, was es kostet und wann du es hättest.",
